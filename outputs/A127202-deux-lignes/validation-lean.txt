@@ -1,0 +1,72 @@
+Lean OMAStatements.S_oeis_a127202
+OMAStatements/S_oeis_a127202.lean:29:8: warning: declaration uses `sorry`
+Lean PublishedPNT
+'MediumPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos768.pnt_li_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos768.primes_in_log_interval_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PositiviteQuet
+Lean SuiteQuet
+'Quet.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.a_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean ControleBlocs
+'QuetBlocks.persistent_block_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuetBlocks.checkpoint_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuetBlocks.parity_record_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuetBlocks.odd_record_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean ControleRetard
+'Quet.Delay.block_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.Delay.greedy_window_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.Delay.interval_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean DeuxLignes
+'Quet.front_tends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.invert_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.twoLines_of_frontier_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.delay_bigO_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PremiersQuet
+'Quet.prime_index_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.first_multiple_is_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.no_multiple_before_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.prime_followed_by_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean RangQuet
+Lean ExcursionsQuet
+'Quet.bigDoubles_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.prime_double_seen_above_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.extraAt_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean DistributionQuet
+'Quet.moving_prime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.dyadic_sieve_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean CribleQuet
+'Quet.ordinary_sieve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean CroissanceQuet
+'Quet.ordinary_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean IntervalleQuet
+'Quet.Delay.official_interval_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.prime_window_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.prime_window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.sieve_half_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.record_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PontBlocs
+'Quet.actual_signed_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.actual_record_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean RetardGlobal
+'Quet.finite_global_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.delayMax_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.prime_delay_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PontRangs
+'Quet.exact_prime_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.ordinary_front_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.twoLines_of_prime_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean LimitesPremiers
+'Quet.prime_count_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.following_gap_eps_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean FenetresQuet
+'Quet.prime_windows_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean CertificatDeuxLignes
+'Quet.deux_lignes_A127202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.asymptotique_explicite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quet.critere_branche_haute' depends on axioms: [propext, Quot.sound]
+Durée 00:05:33
+
+leanchecker -v CertificatDeuxLignes
+replaying CertificatDeuxLignes
+Code de sortie : 0

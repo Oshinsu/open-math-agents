@@ -1,0 +1,42 @@
+{
+  "terms": 3000000,
+  "reference_terms_checked": 75000,
+  "prime_doubles_completed": 210144,
+  "records": {
+    "ordinary_rank_error": [
+      2391,
+      {
+        "rank": 2995258,
+        "value": 2898225
+      }
+    ],
+    "double_rank_error": [
+      52,
+      {
+        "rank": 2924590,
+        "value": 5654762
+      }
+    ],
+    "missing_at_prime": [
+      4,
+      {
+        "rank": 1515545,
+        "value": 1462871
+      }
+    ],
+    "extra_at_prime": [
+      52,
+      {
+        "rank": 2924589,
+        "value": 2827381
+      }
+    ],
+    "prime_ahead_of_mex": [
+      9,
+      {
+        "rank": 2358980,
+        "value": 2279413
+      }
+    ]
+  }
+}

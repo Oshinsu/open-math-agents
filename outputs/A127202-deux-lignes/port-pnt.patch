@@ -1,0 +1,62 @@
+--- a/PublishedPNT.lean
++++ b/PublishedPNT.lean
+@@ -120,8 +120,8 @@
+   have hθ : (fun x => Chebyshev.theta x - Chebyshev.psi x) =O[atTop] (fun x => 2 * Real.sqrt x * Real.log x) := by
+     refine' Asymptotics.IsBigO.of_bound 1 _;
+     filter_upwards [ Filter.eventually_ge_atTop 1 ] with x hx using by rw [ one_mul ] ; exact le_trans ( by simpa [ abs_sub_comm ] using Chebyshev.abs_psi_sub_theta_le_sqrt_mul_log hx ) ( le_abs_self _ ) ;
+-  convert hθ.trans ( sqrt_mul_log_isBigO_errBound hc ) |> Asymptotics.IsBigO.add <| hψ using 1;
+-  aesop
++  exact ((hθ.trans (sqrt_mul_log_isBigO_errBound hc)).add hψ).congr_left (fun x => by simp)
++
+ 
+ /-
+ Integration by parts for the logarithmic integral:
+@@ -155,7 +155,7 @@
+         + ∫ t in (2 : ℝ)..x, (Chebyshev.theta t - t) / (t * (Real.log t) ^ 2) := by
+   convert congr_arg₂ ( · - · ) ( Chebyshev.primeCounting_eq_theta_div_log_add_integral hx ) ( li2_eq_sub_add_integral hx ) using 1 ; ring_nf!;
+   rw [ intervalIntegral.integral_sub ] ; ring_nf!;
+-  · refine' congr rfl ( congr rfl ( intervalIntegral.integral_congr fun t ht => _ ) ) ; by_cases h : t = 0 <;> simp +decide [ h ];
++  · congr 1; apply intervalIntegral.integral_congr; intro t ht; have htpos : 0 < t := lt_of_lt_of_le (by norm_num : (0:ℝ)<2) ((Set.uIcc_of_le hx ▸ ht).1); simp [ne_of_gt htpos]
+   · apply_rules [ MeasureTheory.IntegrableOn.intervalIntegrable ];
+     have := Chebyshev.integrableOn_theta_div_id_mul_log_sq x; simp_all +decide [ div_eq_mul_inv, mul_assoc, mul_comm ] ;
+   · apply_rules [ ContinuousOn.intervalIntegrable ];
+@@ -260,7 +260,7 @@
+   rw [ Asymptotics.isBigO_iff ];
+   use 4 * K;
+   filter_upwards [ h_integral_bound, h_simplify, Filter.eventually_gt_atTop 1 ] with x hx₁ hx₂ hx₃;
+-  convert hx₁.trans hx₂ using 1 ; norm_num [ abs_of_pos ( zero_lt_one.trans hx₃ ) ] ; ring
++  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (mul_pos (lt_trans zero_lt_one hx₃) (Real.exp_pos _))]; simpa only [mul_assoc, neg_mul] using hx₁.trans hx₂
+ 
+ /-
+ **The error integral is power-saving.**  Split at `√x` into
+@@ -304,9 +304,9 @@
+         rw [ abs_of_nonneg ( mul_nonneg ( by cases Set.mem_uIcc.mp ht <;> linarith ) ( sq_nonneg _ ) ) ] ; exact mul_le_mul ( by cases Set.mem_uIcc.mp ht <;> linarith ) ( pow_le_pow_left₀ ( Real.log_nonneg ( by cases Set.mem_uIcc.mp ht <;> linarith ) ) ( Real.log_le_log ( by cases Set.mem_uIcc.mp ht <;> linarith ) ( by cases Set.mem_uIcc.mp ht <;> linarith ) ) 2 ) ( by positivity ) ( by cases Set.mem_uIcc.mp ht <;> linarith );
+     rw [ intervalIntegral.integral_add_adjacent_intervals ] <;> apply_rules [ h_integrable.mono_set, Set.Icc_subset_Icc ] <;> norm_num [ hx ];
+     · exact Or.inl <| Real.le_sqrt_of_sq_le <| by linarith;
+-    · exact Or.inr ⟨ by linarith, Real.sqrt_le_iff.mpr ⟨ by linarith, by nlinarith ⟩ ⟩;
++    · exact Or.inr ⟨by linarith, Or.inr (by linarith)⟩
+     · exact Or.inl <| Real.le_sqrt_of_sq_le <| by linarith;
+-    · exact Or.inr ( Real.sqrt_le_iff.mpr ⟨ by positivity, by nlinarith ⟩ );
++    · exact Or.inr (Or.inr (by linarith))
+   -- Apply the lemma that states the integral head is O(sqrt(x)).
+   have h_head : (fun x => ∫ t in (2 : ℝ)..Real.sqrt x, (Chebyshev.theta t - t) / (t * (Real.log t) ^ 2)) =O[atTop] (fun x => x * Real.exp (-c * Real.log x ^ (1 / 10 : ℝ))) := by
+     exact Asymptotics.IsBigO.trans ( integral_head_isBigO_sqrt ) ( sqrt_isBigO_errBound hc_pos );
+@@ -336,7 +336,7 @@
+           filter_upwards [ Filter.eventually_gt_atTop ( Real.exp 1 ) ] with x hx using by rw [ one_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_div ] ; exact div_le_self ( abs_nonneg _ ) ( by rw [ abs_of_nonneg ( Real.log_nonneg ( by linarith [ Real.add_one_le_exp 1 ] ) ) ] ; exact Real.le_log_iff_exp_le ( by linarith [ Real.add_one_le_exp 1 ] ) |>.2 <| by linarith [ Real.add_one_le_exp 1 ] ) ;
+         · exact errBound_isBigO_of_le ( by positivity ) ( min_le_left _ _ );
+       · have := one_isBigO_errBound ( show 0 < min c₁ c₂ by positivity );
+-        convert this.const_mul_left ( 2 / Real.log 2 ) using 2 ; ring;
++        simpa only [mul_one] using this.const_mul_left (2 / Real.log 2)
+       · refine' hc₂.trans _;
+         exact errBound_isBigO_of_le ( by positivity ) ( min_le_right _ _ );
+     refine' h_combined.congr' _ _;
+@@ -525,4 +525,7 @@
+   simp_all +decide;
+   refine h_sum.congr' ?_ ; filter_upwards [ Filter.eventually_ge_atTop hδ.choose ] with n hn ; rw [ count_eq_primeCounting_diff _ _ ( by linarith [ hδ.choose_spec n hn, inv_nonneg.2 ( sq_nonneg ( u n ) ) ] ) ] ; ring;
+ 
+-end Erdos768
+\ No newline at end of file
++end Erdos768
++#print axioms MediumPNT
++#print axioms Erdos768.pnt_li_error
++#print axioms Erdos768.primes_in_log_interval_proof

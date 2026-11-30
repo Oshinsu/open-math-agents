@@ -1,0 +1,8 @@
+{
+  "terms": 30000000,
+  "reference_matches": 75000,
+  "record_bridge_checks_q_less_than_p": 87,
+  "prime_blocks_with_surviving_holes": 87,
+  "prime_blocks_with_prime_power_witness": 1,
+  "admissible_synthetic_local_patterns": 94537
+}
