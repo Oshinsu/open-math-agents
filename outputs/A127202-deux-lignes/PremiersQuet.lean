@@ -13,7 +13,7 @@ private theorem rule_at {j : ℕ} (hj : 3 ≤ j) :
   exact ⟨(greedy n).1.2.2, fun x hx fresh diff =>
     (greedy n).2 ⟨hx, fun i hi hi' => fresh i hi (by omega), diff⟩⟩
 
-private theorem positive {j : ℕ} (h : 0 < j) : 0 < a j := OMA.solution.1 _ h
+private theorem positive {j : ℕ} (h : 0 < j) : 0 < a j := OMA.supporting_positivity.1 _ h
 
 private theorem first_two (j : ℕ) (h : j ≤ 2) : a j = j := by
   interval_cases j <;> rfl

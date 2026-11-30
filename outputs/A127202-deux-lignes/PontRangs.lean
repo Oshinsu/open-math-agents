@@ -99,7 +99,7 @@ theorem ordinary_front_bounds {n : ℕ} (hn : 2 ≤ n) (ordinary : ¬(a n % 2 = 
     mexAt (front n) ≤ a n ∧
     (a n ≤ followingPrime (front n) ∨ a n ∈ extraAt (followingPrime (front n))) := by
   obtain ⟨pr,le,lt⟩ := front_spec hn
-  have pos := OMA.solution.1 n (by omega)
+  have pos := OMA.supporting_positivity.1 n (by omega)
   constructor
   · apply mexAt_le_missing pos
     intro seen

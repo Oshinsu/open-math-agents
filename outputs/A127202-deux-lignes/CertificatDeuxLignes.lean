@@ -42,3 +42,7 @@ theorem critere_branche_haute (n : ℕ) :
 #print axioms asymptotique_explicite
 #print axioms critere_branche_haute
 end Quet
+
+theorem OMA.solution : type_of% @OMA.S_oeis_a127202.main :=
+  Quet.asymptotique_explicite
+#print axioms OMA.solution

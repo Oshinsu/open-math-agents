@@ -16,7 +16,7 @@ theorem mem_seenThrough_iff_rank {x t : ℕ} :
   constructor
   · rintro h
     obtain ⟨i, hi, ht, rfl⟩ := mem_seenThrough.mp h
-    exact ⟨OMA.solution.1 _ hi, by simpa only [rank_a]⟩
+    exact ⟨OMA.supporting_positivity.1 _ hi, by simpa only [rank_a]⟩
   · rintro ⟨hx, ht⟩
     exact mem_seenThrough.mpr ⟨rank x, rank_pos hx, ht, a_rank _⟩
 

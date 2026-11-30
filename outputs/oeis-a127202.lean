@@ -91,7 +91,7 @@ private theorem distinct {i j : ℕ} (hi : 1 ≤ i) (hij : i < j) : a i ≠ a j 
     have h2 : j = 2 := by omega
     subst i; subst j; decide
 
-theorem OMA.solution : type_of% @OMA.S_oeis_a127202.main := by
+theorem OMA.supporting_positivity : (∀ n : ℕ, 1 ≤ n → 0 < a n) ∧ Set.InjOn a (Set.Ici 1) := by
   constructor
   · intro n hn
     by_cases h : 3 ≤ n

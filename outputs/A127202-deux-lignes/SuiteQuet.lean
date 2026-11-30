@@ -55,7 +55,7 @@ theorem greedy (n : ℕ) :
     simp [ok, hm]
   cases he : (List.range bound).find? ok with
   | none =>
-    have hp := OMA.solution.1 (n+3) (by omega)
+    have hp := OMA.supporting_positivity.1 (n+3) (by omega)
     simp [he] at hv
     omega
   | some v =>
@@ -73,15 +73,15 @@ theorem a_injective : Function.Injective a := by
   by_cases hi : i = 0
   · subst i
     by_contra! ne
-    have hp := OMA.solution.1 j (by omega)
+    have hp := OMA.supporting_positivity.1 j (by omega)
     have : a 0 = 0 := rfl
     omega
   by_cases hj : j = 0
   · subst j
-    have hp := OMA.solution.1 i (by omega)
+    have hp := OMA.supporting_positivity.1 i (by omega)
     have : a 0 = 0 := rfl
     omega
-  exact OMA.solution.2 (show 1 ≤ i by omega) (show 1 ≤ j by omega) eq
+  exact OMA.supporting_positivity.2 (show 1 ≤ i by omega) (show 1 ≤ j by omega) eq
 
 theorem a_surjective : Function.Surjective a := by
   intro h
@@ -104,7 +104,7 @@ theorem a_surjective : Function.Surjective a := by
     have dvdH : edge (j+1) ∣ h := b₁ ▸ Nat.gcd_dvd_left h (a (j+3))
     have dvdY : edge (j+1) ∣ a (j+2) := Nat.gcd_dvd_right _ _
     have dvd : edge (j+1) ∣ edge j := b₀ ▸ Nat.dvd_gcd dvdH dvdY
-    have positive : 0 < edge j := Nat.gcd_pos_of_pos_left _ (OMA.solution.1 _ (by omega))
+    have positive : 0 < edge j := Nat.gcd_pos_of_pos_left _ (OMA.supporting_positivity.1 _ (by omega))
     have diff : edge (j+1) ≠ edge j := (greedy j).1.2.2
     exact lt_of_le_of_ne (Nat.le_of_dvd positive dvd) diff
   have budget (k : ℕ) : edge (N+k) + k ≤ edge N := by

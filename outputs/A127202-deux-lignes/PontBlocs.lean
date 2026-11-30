@@ -67,7 +67,7 @@ theorem common_factor_holes {p : ℕ} (hp : p.Prime) (gt : 2 < p) :
     exact hp.coprime_iff_not_dvd.mpr (no_multiple_before_prime hp v (k+2) (by omega) (by omega))
   have different := (greedy k).1.2.2
   rw [cop] at different
-  have pos := Nat.gcd_pos_of_pos_left (a (k+1)) (OMA.solution.1 (k+2) (by omega))
+  have pos := Nat.gcd_pos_of_pos_left (a (k+1)) (OMA.supporting_positivity.1 (k+2) (by omega))
   refine ⟨Nat.gcd (a (k+2)) (a (k+1)), by omega, ?_⟩
   intro s hs
   obtain ⟨hsI, hsu⟩ := Finset.mem_sdiff.mp hs
@@ -132,7 +132,7 @@ private theorem actual_block_count_aux {Q P ell e k n : ℕ} (hQ : Q.Prime) (hP 
       apply nd
       apply allQ (v (j+2))
       apply Finset.mem_sdiff.mpr
-      refine ⟨Finset.mem_Ioc.mpr ⟨OMA.solution.1 _ (by omega),low⟩,?_⟩
+      refine ⟨Finset.mem_Ioc.mpr ⟨OMA.supporting_positivity.1 _ (by omega),low⟩,?_⟩
       intro mem
       obtain ⟨m, _, hm, eq⟩ := mem_seenThrough.mp mem
       have same := a_injective eq

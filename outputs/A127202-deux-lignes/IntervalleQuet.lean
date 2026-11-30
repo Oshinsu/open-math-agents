@@ -17,7 +17,7 @@ theorem official_interval_upper (l u h W : ℕ) (hl : 2 ≤ l) (hlu : l < u)
     (pending : ∀ j, 1 ≤ j → j < u → a j ≠ h) :
     ((Ico l u).filter fun m => h < a m).card ≤
       3 * ((Ico l u).filter fun m => a m < h).card + W/4 := by
-  apply interval_upper a l u h W OMA.solution.1 Quet.a_injective.injOn
+  apply interval_upper a l u h W OMA.supporting_positivity.1 Quet.a_injective.injOn
     _ _ hl hlu first width (by omega) pending
   · intro n hn s hs hlt hfree
     obtain ⟨k,rfl⟩ : ∃ k, n = k+2 := ⟨n-2, by omega⟩
@@ -114,7 +114,7 @@ theorem prime_window_upper {q p : ℕ} (hq : q.Prime) (hp : p.Prime)
       h - a j ≤ h - mexAt q := by
     have hn := (mem_Ico.mp hj).1
     have fresh := before j hn
-    have lb := mexAt_le_missing (x := q) (OMA.solution.1 j (by omega))
+    have lb := mexAt_le_missing (x := q) (OMA.supporting_positivity.1 j (by omega))
       (fun hm => fresh (seenThrough_mono (Nat.sub_le _ _) hm))
     omega
   have next : a (r+2) ≤ h := by
@@ -140,7 +140,7 @@ theorem prime_window_upper {q p : ℕ} (hq : q.Prime) (hp : p.Prime)
     · intro j hj
       obtain ⟨htime,hsmall⟩ := mem_filter.mp hj
       have lowtime := (mem_Ico.mp htime).1
-      have pos := OMA.solution.1 j (by omega)
+      have pos := OMA.supporting_positivity.1 j (by omega)
       change a j < h at hsmall
       change h < q at hmq
       exact mem_sdiff.mpr ⟨mem_Ioc.mpr ⟨pos,by omega⟩,before j lowtime⟩
