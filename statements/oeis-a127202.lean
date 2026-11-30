@@ -1,13 +1,11 @@
 import Mathlib
 
 /-!
-# OEIS A127202: a(1)=1, a(2)=2; a(n) = the smallest positive integer not occurring earlier in the sequence such that gcd(a(n), a(n-1)) does not equal gcd(a(n-1), a(n-2)).
+# OEIS A127202: the two asymptotic lines of the Quet permutation
 
-Source: https://oeis.org/A127202
-
-Conjecture (N. J. A. Sloane, Mar 12 2017): the two lines in the graph are those of A283312.
-The full conjecture is not stated here. This is only a basic supporting fact:
-the terms are positive and pairwise distinct.
+Source: https://oeis.org/A127202 (N. J. A. Sloane, March 12, 2017).
+The curves are equations (4) and (5) of https://oeis.org/A283312.
+We quantify the unspecified local deviations by uniform little-o at second order.
 -/
 
 namespace OMA.S_oeis_a127202
@@ -26,7 +24,14 @@ def build : ℕ → List ℕ
 /-- A127202 with offset 1. -/
 def a (n : ℕ) : ℕ := if n ≤ 1 then n else (build (n - 2)).headD 0
 
-theorem main : (∀ n : ℕ, 1 ≤ n → 0 < a n) ∧ Set.InjOn a (Set.Ici 1) := by
+open Filter Asymptotics
+open scoped Asymptotics
+
+theorem main :
+    (fun n : ℕ => (a n : ℝ) -
+      (if a n % 2 = 0 ∧ Nat.Prime (a n / 2) then (2 : ℝ) else 1) *
+        ((n : ℝ) - ((n : ℝ) / Real.log n) / 2)) =o[atTop]
+      (fun n : ℕ => (n : ℝ) / Real.log n) := by
   sorry
 
 end OMA.S_oeis_a127202
