@@ -1,0 +1,22 @@
+{
+  "id": "oeis-a127202-two-line-asymptotics",
+  "title": "Uniform two-line asymptotics for the gcd-change permutation A127202",
+  "statement": "Let $a(1)=1$, $a(2)=2$ and, for $n \\ge 3$, let $a(n)$ be the smallest positive integer that does not occur among $a(1),\\dots,a(n-1)$ and satisfies $\\gcd(a(n),a(n-1)) \\ne \\gcd(a(n-1),a(n-2))$. This is OEIS A127202 (Leroy Quet, 2007); Sloane proved in 2017 that it is a permutation of the positive integers.\n\nDefine $F(n) = n - \\dfrac{n}{2\\log n}$ with the natural logarithm, and let $m(n) = 2$ if $a(n) = 2p$ for some prime $p$, and $m(n) = 1$ otherwise.\n\n**Problem.** Prove or disprove that\n$$a(n) - m(n)\\,F(n) = o\\!\\left(\\frac{n}{\\log n}\\right) \\qquad (n \\to \\infty),$$\nthat is: for every $\\varepsilon > 0$ there is $N$ such that $|a(n) - m(n)F(n)| \\le \\varepsilon\\, n/\\log n$ for all $n \\ge N$.\n\nThe curves $F(n)$ and $2F(n)$ are the two lines of the model sequence A283312 (equations (4) and (5) of that entry). The statement is a quantitative form of Sloane's conjecture that the two lines in the graph of A127202 are, apart from small local deviations, defined by the same equations.",
+  "why_open": "N. J. A. Sloane stated the conjecture in the OEIS entry A127202 on Mar 12 2017: the two lines in the graph are, apart from small local deviations, defined by the same equations as the two lines in the graph of A283312. The entry (last revised in 2022) still records it as a conjecture; its only proved result is that the sequence is a permutation. The conjecture is qualitative, and the statement above fixes the scale of the allowed deviations at $o(n/\\log n)$, which determines both the slope and the first correction term of each line.\n\nRelation to the existing catalogue: this conjecture is the open item behind the listed problem oeis-a127202, but the Lean statement registered for that id only asserts positivity and injectivity of the terms (review report in issue 164823). This proposal asks for the two-line assertion as a separate target, so that the existing result is preserved.\n\nDisclosure: the proposer is a contributor to an AI-assisted Lean 4 development that claims a proof of this statement, published with a paper by BYSS Group on 30 Nov 2026. It relies on the PrimeNumberTheoremAnd library in addition to Mathlib, has not been checked by this registry's checker and has not been reviewed by mathematicians. Reviewers should weigh this when deciding whether the problem should be listed as open.",
+  "references": [
+    "https://oeis.org/A127202",
+    "https://oeis.org/A283312",
+    "https://github.com/lefttosolve2/open-math-agents/issues/164823",
+    "https://byss-group.com/papiers/deux-lignes-a127202"
+  ],
+  "fields": [
+    "Number Theory",
+    "Sequences & Series"
+  ],
+  "authors": [
+    "Leroy Quet",
+    "N. J. A. Sloane"
+  ],
+  "year": 2017,
+  "proposer": "Oshinsu"
+}
